@@ -7,3 +7,7 @@
 
 # after login
 ![Screen Shot 2022-11-22 at 09 38 07](https://user-images.githubusercontent.com/104793402/203356800-06f67dce-b110-4d61-848c-e12bc875d05a.png)
+
+# story detail page
+
+![Screen Shot 2022-11-22 at 10 16 36](https://user-images.githubusercontent.com/104793402/203365792-c24c0a1f-3d33-47b9-acc1-f4bac4ab9e86.png)
