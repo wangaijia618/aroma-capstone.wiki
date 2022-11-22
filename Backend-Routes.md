@@ -50,10 +50,9 @@ Example Request Body:
 ```json
 {
   "user": {
-    "firsName": "Jacob",
-    "lastName": "Sample",
-    "email": "jake@jake.jake",
-    "password": "jakejake"
+    "username": "demo user"
+    "email": "demo@demo.com",
+    "password": "demo_user"
   }
 }
 ```
@@ -102,8 +101,8 @@ Example Request Body:
       "statusCode": 400,
       "errors": {
         "email": "Invalid email",
-        "firstName": "First Name is required",
-        "lastName": "Last Name is required"
+        "username": "username is required",
+        
       }
     }
     ```
@@ -136,8 +135,7 @@ information.
     ```json
     {
       "id": 1,
-      "firstName": "John",
-      "lastName": "Smith",
+      "username": "John Smith",
       "email": "john.smith@gmail.com",
       "token": ""
     }
@@ -209,8 +207,7 @@ Returns the information about the current user that is logged in.
     ```json
     {
       "id": 1,
-      "firstName": "John",
-      "lastName": "Smith",
+      "username": "John Smith",
       "email": "john.smith@gmail.com"
     }
     ```
@@ -231,14 +228,13 @@ Returns the information about the current user that is logged in.
     ```json
     {
       "id": 1,
-      "firstName": "John",
-      "lastName": "Smith",
-      "imageUrl": "image.url",
+      "username": "John Smith",
+      "img": "image.url",
     },
     "Stories": {
           "title": "title",
           "content": "this is sample content",
-          "image_url": "/url/example",
+          "img": "/url/example",
           "created_at": "date string",   
     },
     "Following": {
@@ -272,8 +268,7 @@ Returns the information about the current user that is logged in.
           "created_at": "date string",
           "Author": {
               "id": 1,
-              "firstName": "name",
-              "lastName": "last name",
+              "username: "John",
               "profile_image_url": "image/url",
              },
         },
@@ -281,13 +276,12 @@ Returns the information about the current user that is logged in.
           "id": 2,
           "title": "title",
           "content": "this is sample content"
-          "image_url": "/url/example",
+          "img": "/url/example",
           "created_at": "date string",
           "Author": {
               "id": 2,
-              "firstName": "name",
-              "lastName": "last name",
-              "profile_image_url": "image/url"
+              "username": "name",
+              "profile_photo": "image/url"
              }   
          },   
       ]   
@@ -301,7 +295,7 @@ Returns the information about the current user that is logged in.
         {
          "title": "This is my story",
          "content": "lorem ipsum....",
-         "image_url": "this will be optional/can be null",
+         "img": "this will be optional/can be null",
         }
       ```
 
@@ -317,9 +311,9 @@ Returns the information about the current user that is logged in.
       "userId": 1,
       "title": "This article is about tennis",
       "content": "Tennis is fun. Tennis is cool.",
-      "image_url": "In person",
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36"
+      "img": "In person",
+      "createdAt": "2022-11-19 20:39:36",
+      "updatedAt": "2022-11-19 20:39:36"
     }
     ```
 
@@ -336,7 +330,7 @@ Returns the information about the current user that is logged in.
       "errors": {
         "title": "title is required",
         "content": "content is required",
-        "image_url": "this must be a url",
+        "img": "this must be a url",
       }
     }
     ```
@@ -357,14 +351,13 @@ Returns the information about the current user that is logged in.
       "userId": 1,
       "title": "Evening Tennis on the Water",
       "content": "Enjoy rounds of tennis with a tight-nit group of people on the water facing the Brooklyn Bridge. Singles or doubles.",
-      "image_url": "image/url"
+      "img": "image/url"
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-19 20:39:36",
       "Author": {
           "id": 2,
-          "firstName": "name",
-          "lastName": "last name",
-          "profile_image_url": "image/url"
+          "username": "name",
+          "profile_photo": "image/url"
         },
       "Likes": {
         "numLikes": 3,
@@ -384,7 +377,7 @@ Returns the information about the current user that is logged in.
         {
          "title": "This is my story",
          "content": "lorem ipsum....",
-         "image_url": "this will be optional/can be null",
+         "img": "this will be optional/can be null",
         }
       ```
 * Successful Response
@@ -399,7 +392,7 @@ Returns the information about the current user that is logged in.
       "userId": 1,
       "title": "This article is about tennis",
       "content": "Tennis is fun. Tennis is cool.",
-      "image_url": "In person",
+      "img": "In person",
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-19 20:39:36"
     }
@@ -418,7 +411,7 @@ Returns the information about the current user that is logged in.
       "errors": {
         "title": "title is required",
         "content": "content is required",
-        "image_url": "this must be a url",
+        "img": "this must be a url",
       }
     }
     ```
@@ -441,130 +434,6 @@ Returns the information about the current user that is logged in.
       "statusCode": 200
     }
     ```
-    
-
-## /profiles/:userId/follows
-list of authors followed
-* Method: GET 
-* Require Authentication: false
-* Body: none
-
-
-* Successful Response
-    * Status Code: 200
-    * Headers:
-        * Content-Type: 'application/json'
-    * Body:
-        ```json
-            {
-                "firstName": "Bob",
-                "lastName": " Cruz",
-                "imageUrl": "http://image.url"
-            }    
-        ```
-* Method: POST (follow another user) 
-* AUTHENTICATION REQUIRED: True
-* Body: none (get userId from param)
-
-
-* Successful Response
-    * Status Code: 200
-    * Headers:
-        * Content-Type: 'application/json'
-    * Body:
-        ```json
-            {
-                "message": "Successfully Un-followed user"
-            }
-        ```
-
-
-Unfollow User
-* Method:UPDATE/DELETE 
-* AUTHENTICATION REQUIRED: True
-* Body: none
-
-
-* Successful Response
-    * Status Code: 200
-    * Headers:
-        * Content-Type: 'application/json'
-    * Body:
-        ```json
-            {
-                "message": "Successfully Un-followed user"
-            }
-        ```    
-
-## /stories/:storyId/likes
-* Method: POST (like a story) 
-* AUTHENTICATION REQUIRED: True
-* Body: none
-
-
-* Successful Response
-    * Status Code: 200
-    * Headers:
-        * Content-Type: 'application/json'
-    * Body:
-        ```json
-            {
-                "message": "Successfully liked story"
-            }
-        ```
-
-
-
-* Method: UPDATE/DELETE (unlike a story) 
-* AUTHENTICATION REQUIRED: True
-* Body: none
-
-
-* Successful Response
-    * Status Code: 200
-    * Headers:
-        * Content-Type: 'application/json'
-    * Body:
-        ```json
-            {
-                "message": "Successfully un-liked story"
-            }
-        ```
-
-## /comments/:commentId/likes
-* Method: POST (like a comment) 
-* AUTHENTICATION REQUIRED: True
-* Body: none
-
-
-* Successful Response
-    * Status Code: 200
-    * Headers:
-        * Content-Type: 'application/json'
-    * Body:
-        ```json
-            {
-                "message": "Successfully liked a comment"
-            }
-        ```
-
-
-
-* Method: UPDATE/DELETE (unlike a comment) 
-* AUTHENTICATION REQUIRED: True
-* Body: none
-
-
-* Successful Response
-    * Status Code: 200
-    * Headers:
-        * Content-Type: 'application/json'
-    * Body:
-        ```json
-            {
-                "message": "Successfully un-liked story"
-            }
-        ```
 
 ## /stories/:storyId/comments
 * Method: GET comments on a story
@@ -720,3 +589,128 @@ Request:
                 "message": "Successfully deleted comment"
             }
         ```
+    
+
+## /profiles/:userId/follows
+list of authors followed
+* Method: GET 
+* Require Authentication: false
+* Body: none
+
+
+* Successful Response
+    * Status Code: 200
+    * Headers:
+        * Content-Type: 'application/json'
+    * Body:
+        ```json
+            {
+                "username": "Bob",
+               
+                "img": "http://image.url"
+            }    
+        ```
+* Method: POST (follow another user) 
+* AUTHENTICATION REQUIRED: True
+* Body: none (get userId from param)
+
+
+* Successful Response
+    * Status Code: 200
+    * Headers:
+        * Content-Type: 'application/json'
+    * Body:
+        ```json
+            {
+                "message": "Successfully Un-followed user"
+            }
+        ```
+
+
+Unfollow User
+* Method:UPDATE/DELETE 
+* AUTHENTICATION REQUIRED: True
+* Body: none
+
+
+* Successful Response
+    * Status Code: 200
+    * Headers:
+        * Content-Type: 'application/json'
+    * Body:
+        ```json
+            {
+                "message": "Successfully Un-followed user"
+            }
+        ```    
+
+## /stories/:storyId/likes
+* Method: POST (like a story) 
+* AUTHENTICATION REQUIRED: True
+* Body: none
+
+
+* Successful Response
+    * Status Code: 200
+    * Headers:
+        * Content-Type: 'application/json'
+    * Body:
+        ```json
+            {
+                "message": "Successfully liked story"
+            }
+        ```
+
+
+
+* Method: UPDATE/DELETE (unlike a story) 
+* AUTHENTICATION REQUIRED: True
+* Body: none
+
+
+* Successful Response
+    * Status Code: 200
+    * Headers:
+        * Content-Type: 'application/json'
+    * Body:
+        ```json
+            {
+                "message": "Successfully un-liked story"
+            }
+        ```
+
+## /comments/:commentId/likes
+* Method: POST (like a comment) 
+* AUTHENTICATION REQUIRED: True
+* Body: none
+
+
+* Successful Response
+    * Status Code: 200
+    * Headers:
+        * Content-Type: 'application/json'
+    * Body:
+        ```json
+            {
+                "message": "Successfully liked a comment"
+            }
+        ```
+
+
+
+* Method: UPDATE/DELETE (unlike a comment) 
+* AUTHENTICATION REQUIRED: True
+* Body: none
+
+
+* Successful Response
+    * Status Code: 200
+    * Headers:
+        * Content-Type: 'application/json'
+    * Body:
+        ```json
+            {
+                "message": "Successfully un-liked story"
+            }
+        ```
+
